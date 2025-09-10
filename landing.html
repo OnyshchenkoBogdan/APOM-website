@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>APOM Assessment</title>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Inter',Arial,sans-serif;line-height:1.6;color:#1f2937;background:#fff}.container{max-width:800px;margin:0 auto;padding:0 20px}.header{padding:60px 0 40px;text-align:center;background:linear-gradient(135deg,#f8fafc 0%,#fff 100%)}.header h1{font-size:2.5rem;font-weight:700;color:#1f2937;margin-bottom:16px}.header p{font-size:1.125rem;color:#6b7280;max-width:600px;margin:0 auto}.progress-container{background:#f9fafb;padding:20px 0;border-bottom:1px solid #e5e7eb}.progress-bar{width:100%;height:8px;background:#e5e7eb;border-radius:4px;overflow:hidden}.progress-fill{height:100%;background:linear-gradient(90deg,#2563eb,#1d4ed8);border-radius:4px;transition:width 0.3s ease;width:0%}.progress-text{text-align:center;margin-top:12px;font-size:0.875rem;color:#6b7280}.section{display:none;padding:60px 0;opacity:0;transform:translateY(20px);transition:all 0.5s ease}.section.active{display:block;opacity:1;transform:translateY(0)}.form-group{margin-bottom:32px}.form-group label{display:block;font-size:1.125rem;font-weight:600;color:#1f2937;margin-bottom:16px}.radio-group{display:flex;flex-direction:column;gap:12px}.radio-option{display:flex;align-items:flex-start;padding:16px 20px;border:2px solid #e5e7eb;border-radius:12px;cursor:pointer;transition:all 0.2s ease;background:#fff}.radio-option:hover{border-color:#2563eb;background:#f8fafc}.radio-option.selected{border-color:#2563eb;background:#eff6ff}.radio-option input[type="radio"]{margin-right:12px;width:18px;height:18px;accent-color:#2563eb;margin-top:2px;flex-shrink:0}.radio-option-content{flex:1}.radio-option-label{font-weight:600;color:#1f2937;margin-bottom:4px}.radio-option-clue{font-size:0.875rem;color:#6b7280;line-height:1.4}.btn{display:inline-flex;align-items:center;gap:8px;padding:16px 32px;border-radius:12px;font-size:1rem;font-weight:600;text-decoration:none;transition:all 0.2s ease;border:none;cursor:pointer}.btn-primary{background:#2563eb;color:#fff}.btn-primary:hover:not(:disabled){background:#1d4ed8;transform:translateY(-2px);box-shadow:0 10px 25px rgba(37,99,235,0.3)}.btn-secondary{background:transparent;color:#6b7280;border:2px solid #e5e7eb}.btn-secondary:hover{background:#f9fafb;border-color:#d1d5db}.btn:disabled{opacity:0.5;cursor:not-allowed}.button-group{display:flex;gap:16px;justify-content:space-between;margin-top:40px}.category-title{font-size:1.5rem;font-weight:700;color:#1f2937;margin-bottom:16px;text-align:center}.category-description{font-size:1rem;color:#6b7280;margin-bottom:40px;text-align:center}.question-title{font-size:1.125rem;font-weight:600;color:#1f2937;margin-bottom:8px}.question-clue{font-size:0.875rem;color:#6b7280;margin-bottom:16px;font-style:italic}.results-header{text-align:center;margin-bottom:40px}.results-header h2{font-size:2rem;font-weight:700;color:#1f2937;margin-bottom:16px}.results-header p{font-size:1.125rem;color:#6b7280}.category-accordion{margin-bottom:16px;border:1px solid #e5e7eb;border-radius:12px;overflow:hidden}.category-header{background:#f9fafb;padding:20px 24px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;transition:background 0.2s ease}.category-header:hover{background:#f3f4f6}.category-title{font-size:1.125rem;font-weight:600;color:#1f2937}.category-score{font-size:1rem;font-weight:600;color:#2563eb}.category-content{padding:0 24px;max-height:0;overflow:hidden;transition:all 0.3s ease}.category-content.expanded{padding:24px;max-height:1000px}.category-summary{background:#eff6ff;padding:16px 20px;border-radius:8px;margin-bottom:20px;font-size:1rem;color:#1e40af}.question-feedback{margin-bottom:20px;padding:16px 20px;background:#fff;border:1px solid #e5e7eb;border-radius:8px}.question-feedback h4{font-size:0.875rem;font-weight:600;color:#6b7280;margin-bottom:8px;text-transform:uppercase;letter-spacing:0.05em}.question-feedback p{font-size:1rem;color:#1f2937;margin:0}@media (max-width:768px){.container{padding:0 16px}.header h1{font-size:2rem}.radio-group{gap:8px}.radio-option{padding:12px 16px}.button-group{flex-direction:column}.btn{width:100%;justify-content:center}}
+    </style>
+</head>
+<body>
+    <section class="header">
+        <div class="container">
+            <h1>APOM Assessment</h1>
+            <p>Discover your organization's maturity level across the Agile Product Operating Model framework.</p>
+        </div>
+    </section>
+
+    <section class="progress-container">
+        <div class="container">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="progress-text" id="progressText">Step 1 of 6</div>
+        </div>
+    </section>
+
+    <!-- Personal Information -->
+    <section class="section active" id="personalInfo">
+        <div class="container">
+            <form id="personalForm">
+                <div class="form-group">
+                    <label for="fullName">Full Name *</label>
+                    <input type="text" id="fullName" name="fullName" required style="width:100%;padding:16px 20px;border:2px solid #e5e7eb;border-radius:12px;font-size:1rem;">
+                </div>
+                <div class="form-group">
+                    <label for="company">Company *</label>
+                    <input type="text" id="company" name="company" required style="width:100%;padding:16px 20px;border:2px solid #e5e7eb;border-radius:12px;font-size:1rem;">
+                </div>
+                <div class="form-group">
+                    <label for="title">Job Title *</label>
+                    <input type="text" id="title" name="title" required style="width:100%;padding:16px 20px;border:2px solid #e5e7eb;border-radius:12px;font-size:1rem;">
+                </div>
+                <div class="form-group">
+                    <label for="email">Email Address *</label>
+                    <input type="email" id="email" name="email" required style="width:100%;padding:16px 20px;border:2px solid #e5e7eb;border-radius:12px;font-size:1rem;">
+                </div>
+                <div class="button-group">
+                    <div></div>
+                    <button type="submit" class="btn btn-primary">Start Assessment →</button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Strategy Questions -->
+    <section class="section" id="strategy">
+        <div class="container">
+            <div class="category-title">Strategy</div>
+            <div class="category-description">How your organization defines and approaches product strategy, technology, business alignment, and operations.</div>
+            <form id="strategyForm">
+                <div class="form-group">
+                    <div class="question-title">Value</div>
+                    <div class="question-clue">Our product strategy is focused on meaningful value for users and the business, rather than being driven by features and timelines.</div>
+                    <div class="radio-group">
+                        <label class="radio-option"><input type="radio" name="Q1" value="Always"><div class="radio-option-content"><div class="radio-option-label">Always</div><div class="radio-option-clue">Value first (e.g., outcomes over outputs)</div></div></label>
+                        <label class="radio-option"><input type="radio" name="Q1" value="Usually"><div class="radio-option-content"><div class="radio-option-label">Usually</div><div class="radio-option-clue">Mostly value, sometimes deadlines/features</div></div></label>
+                        <label class="radio-option"><input type="radio" name="Q1" value="Sometimes"><div class="radio-option-content"><div class="radio-option-label">Sometimes</div><div class="radio-option-clue">About half value, half deadlines/features</div></div></label>
+                        <label class="radio-option"><input type="radio" name="Q1" value="Rarely"><div class="radio-option-content"><div class="radio-option-label">Rarely</div><div class="radio-option-clue">Mostly deadlines/features, little value focus</div></div></label>
+                        <label class="radio-option"><input type="radio" name="Q1" value="Never"><div class="radio-option-content"><div class="radio-option-label">Never</div><div class="radio-option-clue">Features/timelines only, no value focus</div></div></label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <div class="question-title">Technology</div>
+                    <div class="question-clue">Our organization approaches technology not merely as a cost or efficiency factor, but as a strategic enabler of product adaptability, speed, and innovation.</div>
+                    <div class="radio-group">
+                        <label class="radio-option"><input type="radio" name="Q2" value="Always"><div class="radio-option-content"><div class="radio-option-label">Always</div><div class="radio-option-clue">Strategic enabler</div></div></label>
+                        <label class="radio-option"><input type="radio" name="Q2" value="Usually"><div class="radio-option-content"><div class="radio-option-label">Usually</div><div class="radio-option-clue">Mostly as a strategic enabler</div></div></label>
+                        <label class="radio-option"><input type="radio" name="Q2" value="Sometimes"><div class="radio-option-content"><div class="radio-option-label">Sometimes</div><div class="radio-option-clue">Technology is half approached as a cost factor and half as a strategic enabler</div></div></label>
+                        <label class="radio-option"><input type="radio" name="Q2" value="Rarely"><div class="radio-option-content"><div class="radio-option-label">Rarely</div><div class="radio-option-clue">Usually approached as cost or efficiency factor</div></div></label>
+                        <label class="radio-option"><input type="radio" name="Q2" value="Never"><div class="radio-option-content"><div class="radio-option-label">Never</div><div class="radio-option-clue">Only a cost or efficiency factor</div></div></label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <div class="question-title">Business</div>
+                    <div class="question-clue">Our product strategy is directly aligned with evolving business goals.</div>
+                    <div class="radio-group">
+                        <label class="radio-option"><input type="radio" name="Q3" value="Always"><div class="radio-option-content"><div class="radio-option-label">Always</div><div class="radio-option-clue">Always aligned</div></div></label>
+                        <label class="radio-option"><input type="radio" name="Q3" value="Usually"><div class="radio-option-content"><div class="radio-option-label">Usually</div><div class="radio-option-clue">Usually aligned</div></div></label>
+                        <label class="radio-option"><input type="radio" name="Q3" value="Sometimes"><div class="radio-option-content"><div class="radio-option-label">Sometimes</div><div class="radio-option-clue">Sometimes aligned</div></div></label>
+                        <label class="radio-option"><input type="radio" name="Q3" value="Rarely"><div class="radio-option-content"><div class="radio-option-label">Rarely</div><div class="radio-option-clue">Rarely aligned</div></div></label>
+                        <label class="radio-option"><input type="radio" name="Q3" value="Never"><div class="radio-option-content"><div class="radio-option-label">Never</div><div class="radio-option-clue">Never aligned</div></div></label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <div class="question-title">Operations</div>
+                    <div class="question-clue">Operational expectations (e.g., availability, support, responsiveness) are made explicit within the product organization, and inform team planning and stakeholder alignment.</div>
+                    <div class="radio-group">
+                        <label class="radio-option"><input type="radio" name="Q4" value="Always"><div class="radio-option-content"><div class="radio-option-label">Always</div><div class="radio-option-clue">High level of transparency</div></div></label>
+                        <label class="radio-option"><input type="radio" name="Q4" value="Usually"><div class="radio-option-content"><div class="radio-option-label">Usually</div><div class="radio-option-clue">Mostly transparent</div></div></label>
+                        <label class="radio-option"><input type="radio" name="Q4" value="Sometimes"><div class="radio-option-content"><div class="radio-option-label">Sometimes</div><div class="radio-option-clue">Some transparency</div></div></label>
+                        <label class="radio-option"><input type="radio" name="Q4" value="Rarely"><div class="radio-option-content"><div class="radio-option-label">Rarely</div><div class="radio-option-clue">Usually kept in the dark on operational expectations</div></div></label>
+                        <label class="radio-option"><input type="radio" name="Q4" value="Never"><div class="radio-option-content"><div class="radio-option-label">Never</div><div class="radio-option-clue">No visibility into operational expectations</div></div></label>
+                    </div>
+                </div>
+                <div class="button-group">
+                    <button type="button" class="btn btn-secondary" onclick="goToSection('personalInfo')">← Back</button>
+                    <button type="submit" class="btn btn-primary">Continue →</button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Value Cycle Questions -->
+    <section class="section" id="valueCycle">
+        <div class="container">
+            <div class="category-title">Value Cycle</div>
+            <div class="category-description">How your organization approaches discovery, delivery, and operations in the product development cycle.</div>
+            <form id="valueCycleForm">
+                <div class="form-group">
+                    <div class="question-title">Discovery</div>
+                    <div class="question-clue">Our organization bases product decisions on validated user problems and real evidence rather than assumptions or opinions.</div>
+                    <div class="radio-group">
+                        <label class="radio-option"><input type="radio" name="Q5" value="Always"><div class="radio-option-content"><div class="radio-option-label">Always</div><div class="radio-option-clue">Always evidence-based</div></div></label>
+                        <label class="radio-option"><input type="radio" name="Q5" value="Usually"><div class="radio-option-content"><div class="radio-option-label">Usually</div><div class="radio-option-clue">Usually evidence-based</div></div></label>
+                        <label class="radio-option"><input type="radio" name="Q5" value="Sometimes"><div class="radio-option-content"><div class="radio-option-label">Sometimes</div><div class="radio-option-clue">Half evidence-based and half opinion-based</div></div></label>
+                        <label class="radio-option"><input type="radio" name="Q5" value="Rarely"><div class="radio-option-content"><div class="radio-option-label">Rarely</div><div class="radio-option-clue">Rarely evidence-based and mostly opinion-based</div></div></label>
+                        <label class="radio-option"><input type="radio" name="Q5" value="Never"><div class="radio-option-content"><div class="radio-option-label">Never</div><div class="radio-option-clue">Never evidence-based and always opinion or assumption-based</div></div></label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <div class="question-title">Delivery</div>
+                    <div class="question-clue">Teams in our organization deliver small, valuable product increments that drive learning and measurable impact.</div>
+                    <div class="radio-group">
+                        <label class="radio-option"><input type="radio" name="Q6" value="Always"><div class="radio-option-content"><div class="radio-option-label">Always</div><div class="radio-option-clue">We only deliver valuable increments</div></div></label>
+                        <label class="radio-option"><input type="radio" name="Q6" value="Usually"><div class="radio-option-content"><div class="radio-option-label">Usually</div><div class="radio-option-clue">We mostly deliver valuable increments</div></div></label>
+                        <label class="radio-option"><input type="radio" name="Q6" value="Sometimes"><div class="radio-option-content"><div class="radio-option-label">Sometimes</div><div class="radio-option-clue">Some of our product increments are valuable</div></div></label>
+                        <label class="radio-option"><input type="radio" name="Q6" value="Rarely"><div class="radio-option-content"><div class="radio-option-label">Rarely</div><div class="radio-option-clue">It is unusual to deliver value</div></div></label>
+                        <label class="radio-option"><input type="radio" name="Q6" value="Never"><div class="radio-option-content"><div class="radio-option-label">Never</div><div class="radio-option-clue">We do not deliver valuable increments</div></div></label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <div class="question-title">Operations</div>
+                    <div class="question-clue">Our product teams fully own and continuously improve the entire path to production rather than relying on specialized teams for releases, operations, and shared services.</div>
+                    <div class="radio-group">
+                        <label class="radio-option"><input type="radio" name="Q7" value="Always"><div class="radio-option-content"><div class="radio-option-label">Always</div><div class="radio-option-clue">Product teams fully own and improve the entire path to delivery</div></div></label>
+                        <label class="radio-option"><input type="radio" name="Q7" value="Usually"><div class="radio-option-content"><div class="radio-option-label">Usually</div><div class="radio-option-clue">Product teams own most of the path, with occasional reliance on specialists</div></div></label>
+                        <label class="radio-option"><input type="radio" name="Q7" value="Sometimes"><div class="radio-option-content"><div class="radio-option-label">Sometimes</div><div class="radio-option-clue">Product teams and specialists share ownership fairly evenly</div></div></label>
+                        <label class="radio-option"><input type="radio" name="Q7" value="Rarely"><div class="radio-option-content"><div class="radio-option-label">Rarely</div><div class="radio-option-clue">Specialists handle most of the path</div></div></label>
+                        <label class="radio-option"><input type="radio" name="Q7" value="Never"><div class="radio-option-content"><div class="radio-option-label">Never</div><div class="radio-option-clue">Specialists handle it all</div></div></label>
+                    </div>
+                </div>
+                <div class="button-group">
+                    <button type="button" class="btn btn-secondary" onclick="goToSection('strategy')">← Back</button>
+                    <button type="submit" class="btn btn-primary">Continue →</button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- People Questions -->
+    <section class="section" id="people">
+        <div class="container">
+            <div class="category-title">People</div>
+            <div class="category-description">How your organization structures teams, develops leadership, manages talent, and builds culture.</div>
+            <form id="peopleForm">
+                <div class="form-group">
+                    <div class="question-title">Organization</div>
+                    <div class="question-clue">We are organized around products and have teams fit to meet current challenges, aimed at reducing hierarchy, silos, and handoffs.</div>
+                    <div class="radio-group">
+                        <label class="radio-option"><input type="radio" name="Q8" value="Always"><div class="radio-option-content"><div class="radio-option-label">Always</div><div class="radio-option-clue">Fully product-focused</div></div></label>
+                        <label class="radio-option"><input type="radio" name="Q8" value="Usually"><div class="radio-option-content"><div class="radio-option-label">Usually</div><div class="radio-option-clue">Mostly product-focused with some silos and hierarchy present</div></div></label>
+                        <label class="radio-option"><input type="radio" name="Q8" value="Sometimes"><div class="radio-option-content"><div class="radio-option-label">Sometimes</div><div class="radio-option-clue">About half product-focused and half with silos and hierarchy</div></div></label>
+                        <label class="radio-option"><input type="radio" name="Q8" value="Rarely"><div class="radio-option-content"><div class="radio-option-label">Rarely</div><div class="radio-option-clue">Mostly traditional team structure with minimal product focus</div></div></label>
+                        <label class="radio-option"><input type="radio" name="Q8" value="Never"><div class="radio-option-content"><div class="radio-option-label">Never</div><div class="radio-option-clue">Primarily hierarchy, silos and hand offs</div></div></label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <div class="question-title">Leadership</div>
+                    <div class="question-clue">Leaders demonstrate expected behaviors, set clear goals, and empower the teams to deliver them.</div>
+                    <div class="radio-group">
+                        <label class="radio-option"><input type="radio" name="Q9" value="Always"><div class="radio-option-content"><div class="radio-option-label">Always</div><div class="radio-option-clue">Leaders consistently model these behaviors</div></div></label>
+                        <label class="radio-option"><input type="radio" name="Q9" value="Usually"><div class="radio-option-content"><div class="radio-option-label">Usually</div><div class="radio-option-clue">Leaders do this most of the time, with occasional gaps in consistency or clarity</div></div></label>
+                        <label class="radio-option"><input type="radio" name="Q9" value="Sometimes"><div class="radio-option-content"><div class="radio-option-label">Sometimes</div><div class="radio-option-clue">Leaders show some of these behaviors, but not reliably</div></div></label>
+                        <label class="radio-option"><input type="radio" name="Q9" value="Rarely"><div class="radio-option-content"><div class="radio-option-label">Rarely</div><div class="radio-option-clue">Leaders demonstrate these behaviors only in limited situations</div></div></label>
+                        <label class="radio-option"><input type="radio" name="Q9" value="Never"><div class="radio-option-content"><div class="radio-option-label">Never</div><div class="radio-option-clue">Leaders do not model these behaviors</div></div></label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <div class="question-title">Talent & Skills</div>
+                    <div class="question-clue">The organization has a deliberate strategy for hiring, growing, and retaining the appropriate multi-skilled professionals.</div>
+                    <div class="radio-group">
+                        <label class="radio-option"><input type="radio" name="Q10" value="Always"><div class="radio-option-content"><div class="radio-option-label">Always</div><div class="radio-option-clue">We consistently hire, develop, and retain the right multi-skilled professionals</div></div></label>
+                        <label class="radio-option"><input type="radio" name="Q10" value="Usually"><div class="radio-option-content"><div class="radio-option-label">Usually</div><div class="radio-option-clue">We do this well most of the time, with occasional gaps</div></div></label>
+                        <label class="radio-option"><input type="radio" name="Q10" value="Sometimes"><div class="radio-option-content"><div class="radio-option-label">Sometimes</div><div class="radio-option-clue">Efforts exist but are inconsistent or not fully effective</div></div></label>
+                        <label class="radio-option"><input type="radio" name="Q10" value="Rarely"><div class="radio-option-content"><div class="radio-option-label">Rarely</div><div class="radio-option-clue">We usually do not focus on building and retaining multi-skilled professionals</div></div></label>
+                        <label class="radio-option"><input type="radio" name="Q10" value="Never"><div class="radio-option-content"><div class="radio-option-label">Never</div><div class="radio-option-clue">We have no deliberate strategy in this area</div></div></label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <div class="question-title">Incentives</div>
+                    <div class="question-clue">The organization's incentives policy reinforces expected behaviors, supports intrinsic motivation, and encourages teamwork.</div>
+                    <div class="radio-group">
+                        <label class="radio-option"><input type="radio" name="Q11" value="Always"><div class="radio-option-content"><div class="radio-option-label">Always</div><div class="radio-option-clue">Incentives consistently drive expected behaviors</div></div></label>
+                        <label class="radio-option"><input type="radio" name="Q11" value="Usually"><div class="radio-option-content"><div class="radio-option-label">Usually</div><div class="radio-option-clue">Incentives mostly align with expected behaviors with occasional gaps</div></div></label>
+                        <label class="radio-option"><input type="radio" name="Q11" value="Sometimes"><div class="radio-option-content"><div class="radio-option-label">Sometimes</div><div class="radio-option-clue">Incentives occasionally support the right outcomes but are inconsistent</div></div></label>
+                        <label class="radio-option"><input type="radio" name="Q11" value="Rarely"><div class="radio-option-content"><div class="radio-option-label">Rarely</div><div class="radio-option-clue">Incentives seldom reinforce desired behaviors or teamwork</div></div></label>
+                        <label class="radio-option"><input type="radio" name="Q11" value="Never"><div class="radio-option-content"><div class="radio-option-label">Never</div><div class="radio-option-clue">Incentives do not encourage expected behaviors</div></div></label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <div class="question-title">Culture</div>
+                    <div class="question-clue">Our organization has a culture of trust that enables transparency, open collaboration, and continuous improvement.</div>
+                    <div class="radio-group">
+                        <label class="radio-option"><input type="radio" name="Q12" value="Always"><div class="radio-option-content"><div class="radio-option-label">Always</div><div class="radio-option-clue">Consistently fosters trust, transparency, collaboration, and continuous improvement</div></div></label>
+                        <label class="radio-option"><input type="radio" name="Q12" value="Usually"><div class="radio-option-content"><div class="radio-option-label">Usually</div><div class="radio-option-clue">Trust and collaboration are present most of the time, with occasional gaps</div></div></label>
+                        <label class="radio-option"><input type="radio" name="Q12" value="Sometimes"><div class="radio-option-content"><div class="radio-option-label">Sometimes</div><div class="radio-option-clue">Trust and collaboration exist only in some areas</div></div></label>
+                        <label class="radio-option"><input type="radio" name="Q12" value="Rarely"><div class="radio-option-content"><div class="radio-option-label">Rarely</div><div class="radio-option-clue">Trust and collaboration are present in very limited situations</div></div></label>
+                        <label class="radio-option"><input type="radio" name="Q12" value="Never"><div class="radio-option-content"><div class="radio-option-label">Never</div><div class="radio-option-clue">Does not foster trust, transparency, or collaboration</div></div></label>
+                    </div>
+                </div>
+                <div class="button-group">
+                    <button type="button" class="btn btn-secondary" onclick="goToSection('valueCycle')">← Back</button>
+                    <button type="submit" class="btn btn-primary">Continue →</button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Structure Questions -->
+    <section class="section" id="structure">
+        <div class="container">
+            <div class="category-title">Structure</div>
+            <div class="category-description">How your organization handles governance, processes, systems, and procurement to support product delivery.</div>
+            <form id="structureForm">
+                <div class="form-group">
+                    <div class="question-title">Governance and compliance</div>
+                    <div class="question-clue">Governance requirements (e.g. budgeting, compliance) in our organization are met through collaborative and lightweight practices that minimize disruption to product agility and value delivery.</div>
+                    <div class="radio-group">
+                        <label class="radio-option"><input type="radio" name="Q13" value="Always"><div class="radio-option-content"><div class="radio-option-label">Always</div><div class="radio-option-clue">Governance is handled collaboratively without disrupting agility or value delivery</div></div></label>
+                        <label class="radio-option"><input type="radio" name="Q13" value="Usually"><div class="radio-option-content"><div class="radio-option-label">Usually</div><div class="radio-option-clue">Governance mostly supports agility and value delivery</div></div></label>
+                        <label class="radio-option"><input type="radio" name="Q13" value="Sometimes"><div class="radio-option-content"><div class="radio-option-label">Sometimes</div><div class="radio-option-clue">Governance practices occasionally disrupt agility or are not fully collaborative</div></div></label>
+                        <label class="radio-option"><input type="radio" name="Q13" value="Rarely"><div class="radio-option-content"><div class="radio-option-label">Rarely</div><div class="radio-option-clue">Governance often creates disruption and is not handled collaboratively</div></div></label>
+                        <label class="radio-option"><input type="radio" name="Q13" value="Never"><div class="radio-option-content"><div class="radio-option-label">Never</div><div class="radio-option-clue">Governance practices are rigid and disruptive</div></div></label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <div class="question-title">Process</div>
+                    <div class="question-clue">Our organizational processes are minimal but sufficient to enable empiricism, self-management, and product mindset.</div>
+                    <div class="radio-group">
+                        <label class="radio-option"><input type="radio" name="Q14" value="Always"><div class="radio-option-content"><div class="radio-option-label">Always</div><div class="radio-option-clue">Processes are lightweight and fully support empiricism, self-management, and a product mindset</div></div></label>
+                        <label class="radio-option"><input type="radio" name="Q14" value="Usually"><div class="radio-option-content"><div class="radio-option-label">Usually</div><div class="radio-option-clue">Processes mostly enable these principles, with occasional unnecessary complexity</div></div></label>
+                        <label class="radio-option"><input type="radio" name="Q14" value="Sometimes"><div class="radio-option-content"><div class="radio-option-label">Sometimes</div><div class="radio-option-clue">Processes partially support these principles but are inconsistent</div></div></label>
+                        <label class="radio-option"><input type="radio" name="Q14" value="Rarely"><div class="radio-option-content"><div class="radio-option-label">Rarely</div><div class="radio-option-clue">Processes rarely support empiricism, self-management, or a product mindset</div></div></label>
+                        <label class="radio-option"><input type="radio" name="Q14" value="Never"><div class="radio-option-content"><div class="radio-option-label">Never</div><div class="radio-option-clue">Processes are overly complex and do not enable agility</div></div></label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <div class="question-title">Systems and Technology</div>
+                    <div class="question-clue">The toolset and systems we use support effective product delivery, automate compliance where possible, and facilitate transparency.</div>
+                    <div class="radio-group">
+                        <label class="radio-option"><input type="radio" name="Q15" value="Always"><div class="radio-option-content"><div class="radio-option-label">Always</div><div class="radio-option-clue">Tools and systems fully support delivery, automate compliance, and ensure transparency</div></div></label>
+                        <label class="radio-option"><input type="radio" name="Q15" value="Usually"><div class="radio-option-content"><div class="radio-option-label">Usually</div><div class="radio-option-clue">Tools and systems mostly support these goals, with minor gaps or limitations</div></div></label>
+                        <label class="radio-option"><input type="radio" name="Q15" value="Sometimes"><div class="radio-option-content"><div class="radio-option-label">Sometimes</div><div class="radio-option-clue">Tools partially support delivery, compliance, or transparency, but inconsistently</div></div></label>
+                        <label class="radio-option"><input type="radio" name="Q15" value="Rarely"><div class="radio-option-content"><div class="radio-option-label">Rarely</div><div class="radio-option-clue">Tools rarely enable effective delivery or transparency, and compliance is often manual</div></div></label>
+                        <label class="radio-option"><input type="radio" name="Q15" value="Never"><div class="radio-option-content"><div class="radio-option-label">Never</div><div class="radio-option-clue">Tools do not support delivery, compliance automation, or transparency</div></div></label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <div class="question-title">Procurement and Contracting</div>
+                    <div class="question-clue">When engaging external vendors or partners, we use flexible, product-centric contracts that support iterative development and changing requirements.</div>
+                    <div class="radio-group">
+                        <label class="radio-option"><input type="radio" name="Q16" value="Always"><div class="radio-option-content"><div class="radio-option-label">Always</div><div class="radio-option-clue">Contracts are consistently flexible, product-focused, and support iterative development</div></div></label>
+                        <label class="radio-option"><input type="radio" name="Q16" value="Usually"><div class="radio-option-content"><div class="radio-option-label">Usually</div><div class="radio-option-clue">Contracts mostly support these principles</div></div></label>
+                        <label class="radio-option"><input type="radio" name="Q16" value="Sometimes"><div class="radio-option-content"><div class="radio-option-label">Sometimes</div><div class="radio-option-clue">Contracts partially allow iterative development and changing requirements</div></div></label>
+                        <label class="radio-option"><input type="radio" name="Q16" value="Rarely"><div class="radio-option-content"><div class="radio-option-label">Rarely</div><div class="radio-option-clue">Contracts rarely support iterative development or flexibility</div></div></label>
+                        <label class="radio-option"><input type="radio" name="Q16" value="Never"><div class="radio-option-content"><div class="radio-option-label">Never</div><div class="radio-option-clue">Contracts are rigid and do not accommodate product-centric approaches</div></div></label>
+                    </div>
+                </div>
+                <div class="button-group">
+                    <button type="button" class="btn btn-secondary" onclick="goToSection('people')">← Back</button>
+                    <button type="submit" class="btn btn-primary">Continue →</button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- General Questions -->
+    <section class="section" id="general">
+        <div class="container">
+            <div class="category-title">General</div>
+            <div class="category-description">Portfolio management, product definition, and evidence-based management practices.</div>
+            <form id="generalForm">
+                <div class="form-group">
+                    <div class="question-title">Portfolio Management</div>
+                    <div class="question-clue">Our portfolio management process funds products and minimizes cross-product initiatives.</div>
+                    <div class="radio-group">
+                        <label class="radio-option"><input type="radio" name="Q17" value="Always"><div class="radio-option-content"><div class="radio-option-label">Always</div><div class="radio-option-clue">Consistently funds products and limits cross-product initiatives</div></div></label>
+                        <label class="radio-option"><input type="radio" name="Q17" value="Usually"><div class="radio-option-content"><div class="radio-option-label">Usually</div><div class="radio-option-clue">Mostly achieves this, with occasional overlap or cross-product work</div></div></label>
+                        <label class="radio-option"><input type="radio" name="Q17" value="Sometimes"><div class="radio-option-content"><div class="radio-option-label">Sometimes</div><div class="radio-option-clue">Partially funds products or limits cross-product initiatives, but inconsistently</div></div></label>
+                        <label class="radio-option"><input type="radio" name="Q17" value="Rarely"><div class="radio-option-content"><div class="radio-option-label">Rarely</div><div class="radio-option-clue">Usually doesn't focus on product funding or minimizing cross-product initiatives</div></div></label>
+                        <label class="radio-option"><input type="radio" name="Q17" value="Never"><div class="radio-option-content"><div class="radio-option-label">Never</div><div class="radio-option-clue">Does not prioritize products and allows frequent cross-product initiatives</div></div></label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <div class="question-title">Product Definition</div>
+                    <div class="question-clue">Products have clear ownership and are defined around user value, not internal systems or specialist skills.</div>
+                    <div class="radio-group">
+                        <label class="radio-option"><input type="radio" name="Q18" value="Always"><div class="radio-option-content"><div class="radio-option-label">Always</div><div class="radio-option-clue">Clear ownership and focus on user value</div></div></label>
+                        <label class="radio-option"><input type="radio" name="Q18" value="Usually"><div class="radio-option-content"><div class="radio-option-label">Usually</div><div class="radio-option-clue">Mostly clear ownership and are user-focused, with occasional exceptions</div></div></label>
+                        <label class="radio-option"><input type="radio" name="Q18" value="Sometimes"><div class="radio-option-content"><div class="radio-option-label">Sometimes</div><div class="radio-option-clue">Products partially focus on user value or have unclear ownership</div></div></label>
+                        <label class="radio-option"><input type="radio" name="Q18" value="Rarely"><div class="radio-option-content"><div class="radio-option-label">Rarely</div><div class="radio-option-clue">Ownership of products is usually unclear</div></div></label>
+                        <label class="radio-option"><input type="radio" name="Q18" value="Never"><div class="radio-option-content"><div class="radio-option-label">Never</div><div class="radio-option-clue">Products are defined by internal systems or specialist skills, with no clear ownership</div></div></label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <div class="question-title">EBM</div>
+                    <div class="question-clue">Through continuous learning, our organization uses real data, measurable goals, and intentional experiments to improve product and business outcomes.</div>
+                    <div class="radio-group">
+                        <label class="radio-option"><input type="radio" name="Q19" value="Always"><div class="radio-option-content"><div class="radio-option-label">Always</div><div class="radio-option-clue">Data, measurable goals, and experiments are consistently used to drive improvement</div></div></label>
+                        <label class="radio-option"><input type="radio" name="Q19" value="Usually"><div class="radio-option-content"><div class="radio-option-label">Usually</div><div class="radio-option-clue">Data, goals, and experiments are used most of the time</div></div></label>
+                        <label class="radio-option"><input type="radio" name="Q19" value="Sometimes"><div class="radio-option-content"><div class="radio-option-label">Sometimes</div><div class="radio-option-clue">Data, goals, and experiments are used most of the time, with occasional gaps</div></div></label>
+                        <label class="radio-option"><input type="radio" name="Q19" value="Rarely"><div class="radio-option-content"><div class="radio-option-label">Rarely</div><div class="radio-option-clue">Data and experiments are not typically used to improve outcomes</div></div></label>
+                        <label class="radio-option"><input type="radio" name="Q19" value="Never"><div class="radio-option-content"><div class="radio-option-label">Never</div><div class="radio-option-clue">Our organization does not support continuous learning to improve outcomes</div></div></label>
+                    </div>
+                </div>
+                <div class="button-group">
+                    <button type="button" class="btn btn-secondary" onclick="goToSection('structure')">← Back</button>
+                    <button type="submit" class="btn btn-primary">Get Results →</button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Results -->
+    <section class="section" id="results">
+        <div class="container">
+            <div class="results-header">
+                <h2>Your APOM Assessment Results</h2>
+                <p>Based on your responses, here's your personalized analysis across the key areas of the Agile Product Operating Model.</p>
+            </div>
+            <div id="resultsContent"></div>
+            <div class="button-group" style="margin-top:40px">
+                <button type="button" class="btn btn-secondary" onclick="goToSection('general')">← Back to Questions</button>
+                <button type="button" class="btn btn-primary" onclick="window.location.href='/learning'">Explore Learning Resources →</button>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        const feedbackData={"Q1":{"Always_Usually":"✅ Excellent! Focusing on meaningful value ensures products deliver real impact. Keep validating outcomes and involve users early to reach the next level of maturity.","Sometimes_Rarely":"💡 Consider prioritizing value over features more consistently. Use user research and metrics to guide your roadmap and validate decisions.","Never":"⚠️ Your strategy may be feature-driven rather than value-driven. Immediate step: review your product roadmap and focus on measurable user and business outcomes."},"Q2":{"Always_Usually":"✅ Fantastic! Treating product development as a strategic advantage strengthens your market position. Continue embedding product thinking in executive decision-making.","Sometimes_Rarely":"💡 Encourage leadership to see product work as strategic. Highlight case studies showing ROI from product innovation to build awareness.","Never":"⚠️ Risk of underinvestment in product strategy is high. Start by defining the strategic value of product initiatives to leadership and stakeholders."},"Q3":{"Always_Usually":"✅ Great alignment! Clear communication of strategy ensures teams focus on the right goals. Keep reinforcing with OKRs and regular updates.","Sometimes_Rarely":"💡 Improve alignment by cascading business objectives into team-level goals and checking understanding regularly.","Never":"⚠️ Misalignment can cause wasted effort and missed opportunities. Immediate action: create a visual strategy map and communicate it widely across teams."},"Q4":{"Always_Usually":"✅ Well done! Explicit operational expectations reduce ambiguity and improve team planning. Consider documenting these in lightweight team charters.","Sometimes_Rarely":"💡 Operational expectations could be clearer. Hold short alignment sessions to define service levels and response times.","Never":"⚠️ Lack of explicit operational expectations can cause delivery failures. Define key SLAs and make them visible to all team members immediately."},"Q5":{"Always_Usually":"✅ Excellent evidence-based decision-making! Keep using data and user feedback to guide product choices, and share insights with the wider organization.","Sometimes_Rarely":"💡 Strengthen decisions by collecting user data systematically and validating assumptions before acting.","Never":"⚠️ Decisions based on assumptions can lead to product failure. Start using user research, experiments, and metrics to validate all major decisions."},"Q6":{"Always_Usually":"✅ Fantastic! Delivering small increments drives learning and measurable impact. Consider increasing deployment frequency to accelerate feedback cycles.","Sometimes_Rarely":"💡 Aim to break work into smaller increments and deliver them consistently to stakeholders for faster learning.","Never":"⚠️ Lack of incremental delivery delays learning and value realization. Begin planning and shipping minimum viable products or small features immediately."},"Q7":{"Always_Usually":"✅ Excellent ownership culture! Teams that own the end-to-end delivery improve quality and speed. Encourage regular retrospectives to further enhance maturity.","Sometimes_Rarely":"�� Increase ownership by defining clear team responsibilities across the delivery path and reducing dependencies.","Never":"⚠️ Reliance on specialized teams risks bottlenecks. Start by assigning end-to-end ownership of small product streams to dedicated teams."},"Q8":{"Always_Usually":"✅ Well structured! Teams aligned to products reduce silos and improve flow. Keep reviewing team composition as product needs evolve.","Sometimes_Rarely":"💡 Evaluate whether team structures match product needs and reduce handoffs wherever possible.","Never":"⚠️ Hierarchical structures may slow delivery. Reorganize around cross-functional product teams to improve flow and collaboration."},"Q9":{"Always_Usually":"✅ Leaders are setting the right tone! Empowered teams deliver better results. Continue coaching and modeling expected behaviors.","Sometimes_Rarely":"💡 Encourage leaders to clearly communicate goals and provide autonomy to teams to improve effectiveness.","Never":"⚠️ Lack of leadership clarity can demotivate teams. Immediate step: provide training and structured guidance for leaders to support teams."},"Q10":{"Always_Usually":"✅ Great focus on talent! Hiring and growing multi-skilled professionals strengthens delivery. Keep formalizing development and retention programs.","Sometimes_Rarely":"💡 Consider a structured approach to hiring and skill development aligned with product needs.","Never":"⚠️ Risk of skill gaps is high. Begin defining career paths, training programs, and retention strategies immediately."},"Q11":{"Always_Usually":"✅ Excellent! Incentives aligned with behaviors drive teamwork and motivation. Review periodically to ensure continued alignment.","Sometimes_Rarely":"💡 Strengthen incentives by linking team performance to desired behaviors and outcomes.","Never":"⚠️ Misaligned incentives may reduce collaboration. Redesign reward policies to reinforce product-focused, team-oriented behaviors."},"Q12":{"Always_Usually":"✅ Fantastic culture! Trust enables transparency and continuous improvement. Keep reinforcing with regular feedback and open forums.","Sometimes_Rarely":"💡 Increase transparency and collaboration through retrospectives and knowledge sharing sessions.","Never":"⚠️ Lack of trust can stifle innovation. Begin fostering open dialogue, safe-to-fail experiments, and visible sharing of learnings."},"Q13":{"Always_Usually":"✅ Great! Collaborative, lightweight governance supports agility. Keep reviewing processes for efficiency and compliance.","Sometimes_Rarely":"💡 Simplify governance where possible and involve teams early to reduce friction.","Never":"⚠️ Heavy governance can block delivery. Implement minimum necessary controls and shift towards lightweight, collaborative approaches immediately."},"Q14":{"Always_Usually":"✅ Excellent! Minimal but sufficient processes enable empiricism and self-management. Continue refining through continuous improvement cycles.","Sometimes_Rarely":"�� Reduce unnecessary processes and empower teams to self-organize for better outcomes.","Never":"⚠️ Excessive or missing processes harm agility. Start by auditing processes and removing non-value-add steps while enabling team autonomy."},"Q15":{"Always_Usually":"✅ Great use of tools! Automation and transparency streamline delivery. Keep exploring integrations to further reduce manual effort.","Sometimes_Rarely":"💡 Identify gaps in tooling that slow delivery and automate repetitive tasks where possible.","Never":"⚠️ Ineffective tools can block progress. Prioritize adopting systems that support transparency, automation, and effective collaboration immediately."},"Q16":{"Always_Usually":"✅ Excellent! Product-centric flexible contracts support iteration. Keep reviewing contracts to adapt as needs evolve.","Sometimes_Rarely":"💡 Adjust vendor agreements to allow flexibility and iterative delivery where possible.","Never":"⚠️ Rigid contracts can inhibit agile delivery. Review all vendor contracts to enable iterative work and changing requirements."},"Q17":{"Always_Usually":"✅ Well done! Portfolio management aligned with funding ensures focus on value. Maintain periodic reviews to adjust priorities.","Sometimes_Rarely":"💡 Refine portfolio processes to prioritize value delivery and minimize cross-product conflicts.","Never":"⚠️ Misaligned funding may dilute focus. Implement a clear prioritization framework and assign funding based on value creation."},"Q18":{"Always_Usually":"✅ Excellent! Defining products around user value increases impact. Keep reviewing product boundaries as markets evolve.","Sometimes_Rarely":"💡 Ensure product definitions focus on user outcomes rather than internal systems.","Never":"⚠️ Products without clear ownership risk confusion. Redefine products around user value and assign accountable owners immediately."},"Q19":{"Always_Usually":"✅ Fantastic! Continuous learning driven by data ensures improvement. Keep iterating experiments and sharing insights across teams.","Sometimes_Rarely":"💡 Strengthen continuous learning by measuring outcomes and systematically running experiments.","Never":"⚠️ Lack of learning can stagnate growth. Start capturing data, running experiments, and using insights to adjust product strategies immediately."}};
+        const questionCategories={"Strategy":{"questions":["Q1","Q2","Q3","Q4"],"description":"How your organization defines and approaches product strategy, technology, business alignment, and operations."},"Value Cycle":{"questions":["Q5","Q6","Q7"],"description":"How your organization approaches discovery, delivery, and operations in the product development cycle."},"People":{"questions":["Q8","Q9","Q10","Q11","Q12"],"description":"How your organization structures teams, develops leadership, manages talent, and builds culture."},"Structure":{"questions":["Q13","Q14","Q15","Q16"],"description":"How your organization handles governance, processes, systems, and procurement to support product delivery."},"General":{"questions":["Q17","Q18","Q19"],"description":"Portfolio management, product definition, and evidence-based management practices."}};
+        const sectionOrder=["personalInfo","strategy","valueCycle","people","structure","general","results"];
+        let currentSectionIndex=0;let personalData={};let assessmentResponses={};
+        function goToSection(sectionId){document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));document.getElementById(sectionId).classList.add('active');currentSectionIndex=sectionOrder.indexOf(sectionId);updateProgress()}
+        function updateProgress(){const progress=((currentSectionIndex+1)/sectionOrder.length)*100;document.getElementById('progressFill').style.width=`${progress}%`;document.getElementById('progressText').textContent=`Step ${currentSectionIndex+1} of ${sectionOrder.length}`}
+        document.addEventListener('change',function(e){if(e.target.type==='radio'){const option=e.target.closest('.radio-option');const group=option.closest('.form-group');group.querySelectorAll('.radio-option').forEach(opt=>opt.classList.remove('selected'));option.classList.add('selected')}});
+        document.getElementById('personalForm').addEventListener('submit',function(e){e.preventDefault();const formData=new FormData(this);personalData={fullName:formData.get('fullName'),company:formData.get('company'),title:formData.get('title'),email:formData.get('email')};goToSection('strategy')});
+        document.getElementById('strategyForm').addEventListener('submit',function(e){e.preventDefault();const formData=new FormData(this);for(let i=1;i<=4;i++){const response=formData.get(`Q${i}`);if(response)assessmentResponses[`Q${i}`]=response}goToSection('valueCycle')});
+        document.getElementById('valueCycleForm').addEventListener('submit',function(e){e.preventDefault();const formData=new FormData(this);for(let i=5;i<=7;i++){const response=formData.get(`Q${i}`);if(response)assessmentResponses[`Q${i}`]=response}goToSection('people')});
+        document.getElementById('peopleForm').addEventListener('submit',function(e){e.preventDefault();const formData=new FormData(this);for(let i=8;i<=12;i++){const response=formData.get(`Q${i}`);if(response)assessmentResponses[`Q${i}`]=response}goToSection('structure')});
+        document.getElementById('structureForm').addEventListener('submit',function(e){e.preventDefault();const formData=new FormData(this);for(let i=13;i<=16;i++){const response=formData.get(`Q${i}`);if(response)assessmentResponses[`Q${i}`]=response}goToSection('general')});
+        document.getElementById('generalForm').addEventListener('submit',function(e){e.preventDefault();const formData=new FormData(this);for(let i=17;i<=19;i++){const response=formData.get(`Q${i}`);if(response)assessmentResponses[`Q${i}`]=response}generateResults();goToSection('results')});
+        function generateResults(){const resultsContent=document.getElementById('resultsContent');let html='';Object.entries(questionCategories).forEach(([categoryName,category])=>{const categoryQuestions=category.questions;const categoryResponses=categoryQuestions.map(q=>assessmentResponses[q]).filter(r=>r);const avgScore=categoryResponses.length>0?categoryResponses.reduce((sum,response)=>{const scores={Always:5,Usually:4,Sometimes:3,Rarely:2,Never:1};return sum+scores[response]},0)/categoryResponses.length:0;const scorePercentage=Math.round((avgScore/5)*100);html+=`<div class="category-accordion"><div class="category-header" onclick="toggleCategory(this)"><div class="category-title">${categoryName}</div><div class="category-score">${scorePercentage}%</div></div><div class="category-content"><div class="category-summary">${category.description}</div>`;categoryQuestions.forEach(questionId=>{const response=assessmentResponses[questionId];if(response){const feedbackKey=response==='Always'||response==='Usually'?'Always_Usually':response==='Sometimes'||response==='Rarely'?'Sometimes_Rarely':'Never';const feedback=feedbackData[questionId][feedbackKey];html+=`<div class="question-feedback"><h4>Question ${questionId.replace('Q','')}</h4><p>${feedback}</p></div>`}});html+='</div></div>'});resultsContent.innerHTML=html;saveToGoogleSheets()}
+        function toggleCategory(header){const content=header.nextElementSibling;const isExpanded=content.classList.contains('expanded');document.querySelectorAll('.category-content').forEach(c=>c.classList.remove('expanded'));if(!isExpanded){content.classList.add('expanded')}}
+        function saveToGoogleSheets(){const data={personal:personalData,responses:assessmentResponses,timestamp:new Date().toISOString()};console.log('Data to save:',data);fetch('YOUR_GOOGLE_APPS_SCRIPT_URL',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}).catch(err=>console.log('Save error:',err))}
+    </script>
+</body>
+</html>
